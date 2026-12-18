@@ -1,0 +1,62 @@
+# -*- coding: utf-8 -*-
+"""构建后补丁：
+1) 把专题页 / FAQ / 文章总览 / 09-12 文章补进 sitemap（build_site.py 只写 8 篇）；
+2) 在首页注入内链区块，保证新页面能被抓到。
+可重复执行，不会重复插入。
+"""
+import os
+import re
+from datetime import date
+
+SITE = "https://taiy4688-droid.github.io"
+MARKER = '<section class="seo-extra">'
+
+EXTRA = [
+    (SITE + "/articles/", "全部文章（12 篇）"),
+    (SITE + "/topics/whatsapp-fanyi.html", "WhatsApp 聊天翻译 5 种方案对比"),
+    (SITE + "/topics/duopingtai-kefu.html", "多平台客服统一收件箱落地指南"),
+    (SITE + "/faq.html", "出海客服常见问题 20 问"),
+    (SITE + "/articles/12.html", "免费在线客服系统怎么选：隐藏限制清单"),
+    (SITE + "/articles/11.html", "WhatsApp 翻译软件怎么选：7 类方案对比"),
+    (SITE + "/articles/10.html", "跨境客服首响时间怎么降：5 个动作"),
+    (SITE + "/articles/09.html", "外贸 WhatsApp 客户不回消息：7 个跟进节奏"),
+]
+
+
+def patch_sitemap():
+    path = "sitemap.xml"
+    if not os.path.exists(path):
+        return 0
+    xml = open(path, encoding="utf-8").read()
+    have = set(re.findall(r"<loc>(.*?)</loc>", xml))
+    add = [(u, t) for u, t in EXTRA if u not in have and
+           (not "/articles/" in u or u.endswith("/") or os.path.exists(u.replace(SITE + "/", "")))]
+    if not add:
+        return 0
+    items = "".join('<url><loc>%s</loc><lastmod>%s</lastmod></url>' % (u, date.today().isoformat()) for u, _ in add)
+    if "</urlset>" in xml:
+        xml = xml.replace("</urlset>", items + "</urlset>")
+        open(path, "w", encoding="utf-8").write(xml)
+    return len(add)
+
+
+def patch_index():
+    path = "index.html"
+    if not os.path.exists(path):
+        return 0
+    html = open(path, encoding="utf-8").read()
+    if MARKER in html:
+        return 0
+    lis = "".join('<li><a href="%s">%s</a></li>' % (u, t) for u, t in EXTRA)
+    block = ('<section class="seo-extra"><h2>按问题找答案</h2><ul>' + lis + '</ul></section>')
+    if "</body>" in html:
+        html = html.replace("</body>", block + "\n</body>", 1)
+        open(path, "w", encoding="utf-8").write(html)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    a = patch_sitemap()
+    b = patch_index()
+    print("seo_patch: sitemap +%d, index %s" % (a, "patched" if b else "skipped"))

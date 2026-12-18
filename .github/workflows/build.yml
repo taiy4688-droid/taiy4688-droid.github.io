@@ -25,8 +25,9 @@ jobs:
           cp -r _site/. .
           rm -rf _site
           touch .nojekyll
+          python seo_patch.py
           git config user.name github-actions
           git config user.email github-actions@github.com
-          git add .nojekyll index.html style.css robots.txt sitemap.xml articles build_site.py .github/workflows/build.yml
+          git add .nojekyll index.html style.css robots.txt sitemap.xml articles build_site.py seo_patch.py .github/workflows/build.yml
           git diff --cached --quiet || git commit -m "Auto-build Chinese articles site"
           git push
