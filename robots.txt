@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
 Sitemap: https://taiy4688-droid.github.io/sitemap.xml
