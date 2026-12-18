@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """构建后补丁：
-1) 把专题页 / FAQ / 文章总览 / 09-12 文章补进 sitemap（build_site.py 只写 8 篇）；
-2) 在首页注入内链区块，保证新页面能被抓到。
+1) 把专题页 / FAQ / 文章总览 / 09-12 补进 sitemap（build_site.py 只写 8 篇）；
+2) 首页注入内链区块；
+3) 给 01-08 每篇文章注入“相关阅读”内链块，拉通新文章的抓取路径。
 可重复执行，不会重复插入。
 """
 import os
@@ -10,6 +11,7 @@ from datetime import date
 
 SITE = "https://taiy4688-droid.github.io"
 MARKER = '<section class="seo-extra">'
+REL_MARK = '<!-- related-seo -->'
 
 EXTRA = [
     (SITE + "/articles/", "全部文章（12 篇）"),
@@ -17,9 +19,18 @@ EXTRA = [
     (SITE + "/topics/duopingtai-kefu.html", "多平台客服统一收件箱落地指南"),
     (SITE + "/faq.html", "出海客服常见问题 20 问"),
     (SITE + "/articles/12.html", "免费在线客服系统怎么选：隐藏限制清单"),
-    (SITE + "/articles/11.html", "WhatsApp 翻译软件怎么选：7 类方案对比"),
+    (SITE + "/articles/11.html", "WhatsApp 翻译软件怎么选：6 类方案对比"),
     (SITE + "/articles/10.html", "跨境客服首响时间怎么降：5 个动作"),
     (SITE + "/articles/09.html", "外贸 WhatsApp 客户不回消息：7 个跟进节奏"),
+]
+
+REL_LINKS = [
+    ("../articles/09.html", "外贸 WhatsApp 客户不回消息？7 个跟进节奏与话术模板"),
+    ("../articles/10.html", "跨境客服首响时间怎么降？5 个动作"),
+    ("../articles/11.html", "WhatsApp 翻译软件怎么选？6 类方案对比"),
+    ("../articles/12.html", "免费在线客服系统怎么选？隐藏限制清单"),
+    ("../topics/whatsapp-fanyi.html", "WhatsApp 聊天翻译 5 种方案对比"),
+    ("../faq.html", "出海客服常见问题 20 问"),
 ]
 
 
@@ -56,7 +67,29 @@ def patch_index():
     return 0
 
 
+def patch_articles():
+    count = 0
+    adir = "articles"
+    if not os.path.isdir(adir):
+        return 0
+    lis = "".join('<li><a href="%s">%s</a></li>' % (u, t) for u, t in REL_LINKS)
+    block = (REL_MARK + '<section class="related-seo"><h3>相关阅读</h3><ul>' + lis + '</ul></section>')
+    for name in sorted(os.listdir(adir)):
+        if not re.match(r"^0[1-8]\.html$", name):
+            continue
+        p = os.path.join(adir, name)
+        html = open(p, encoding="utf-8").read()
+        if REL_MARK in html:
+            continue
+        if "</article>" in html:
+            html = html.replace("</article>", block + "</article>", 1)
+            open(p, "w", encoding="utf-8").write(html)
+            count += 1
+    return count
+
+
 if __name__ == "__main__":
     a = patch_sitemap()
     b = patch_index()
-    print("seo_patch: sitemap +%d, index %s" % (a, "patched" if b else "skipped"))
+    c = patch_articles()
+    print("seo_patch: sitemap +%d, index %s, articles %d" % (a, "patched" if b else "skipped", c))
