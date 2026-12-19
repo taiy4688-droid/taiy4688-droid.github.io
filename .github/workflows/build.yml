@@ -22,6 +22,7 @@ jobs:
         run: |
           python build_site.py
           cp -r _site/. .
+          rm -rf _site
           touch .nojekyll
           python seo_patch.py
       - name: Apply hot-keyword titles (2026-12-20)
@@ -55,22 +56,23 @@ jobs:
               ('客服 AI 到底能替人做什么', NEW['06']),
               ('从“能聊”到“能成交”：跨境客服的\\s?SCRM\\s?客户跟进怎么做[？?]', NEW['07']),
               ('SCRM 是什么，外贸团队需要吗', NEW['07']),
-              ('在线客服系统选型清单[：:]\\s?最容易被忽略的\\s?9\\s?个细节', NEW['08']),
+              ('在线客服系统选型清单[：:]\\s?(中小企业)?最容易被忽略的\\s?9\\s?个细节', NEW['08']),
               ('外贸\\s?WhatsApp\\s?客户不回消息[？?：:]\\s?7\\s?个跟进节奏(与话术模板)?', NEW['09']),
               ('跨境客服首响时间怎么降[？?：:]\\s?5\\s?个动作(把\\s?30\\s?分钟压到\\s?5\\s?分钟)?', NEW['10']),
-              ('WhatsApp\\s?翻译软件怎么选[？?：:]\\s?6\\s?类方案对比(与\\s?4\\s?个避坑点)?', NEW['11']),
+              ('WhatsApp\\s?翻译软件怎么选[？?：:]\\s?6\\s?类方案对比(?:＋\\s?4\\s?个避坑点（2026 外贸客服必看）|与\\s?4\\s?个避坑点)?', NEW['11']),
               ('免费在线客服系统怎么选[？?：:]\\s?(5\\s?类免费方案的)?隐藏限制清单', NEW['12']),
           ]
           def fix_anchor(m):
               if m.group(3).strip() in ('实战文章', '出海客服实战'):
                   return m.group(0)
               return m.group(1) + NEW[m.group(2)] + m.group(4)
+          bad11 = NEW['11'] + '＋4 个避坑点（2026 外贸客服必看）'
           n = 0
           for p in pathlib.Path('.').rglob('*.html'):
               if '.git' in p.parts:
                   continue
               s = p.read_text(encoding='utf-8', errors='ignore')
-              s2 = s
+              s2 = s.replace(bad11, NEW['11'])
               for pat, new in PATS:
                   s2 = re.sub(pat, new, s2)
               s2 = re.sub(r'(<a href="[^"]*?articles/(\d\d)\.html"[^>]*>)([^<]+)(</a>)', fix_anchor, s2)
