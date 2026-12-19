@@ -19,7 +19,11 @@ jobs:
         with:
           python-version: '3.x'
       - name: Generate site from Telegraph content
-        run: python build_site.py
+        run: |
+          python build_site.py
+          cp -r _site/. .
+          touch .nojekyll
+          python seo_patch.py
       - name: Apply hot-keyword titles (2026-12-20)
         run: |
           python - <<'PY'
@@ -38,28 +42,38 @@ jobs:
               '11': 'WhatsApp 翻译软件怎么选？6 类方案对比＋4 个避坑点（2026 外贸客服必看）',
               '12': '免费在线客服系统有哪些？5 类免费方案的 6 个隐藏限制（2026 避坑清单）',
           }
-          PAT = {
-              '01': '客服回复慢、翻译成本高、账号到处切：出海团队该怎么把客户接待理顺[？?]',
-              '02': '一个人做外贸客服，怎么同时接住\\s?WhatsApp、Telegram\\s?和网站询盘[？?]',
-              '03': '独立站流量越来越贵，为什么你的询盘总在客服环节流失[？?]',
-              '04': '多平台聊天翻译软件怎么选？外贸团队重点看这\\s?7\\s?个功能',
-              '05': 'WhatsApp[/／]Telegram\\s?多账号管理：客服团队如何避免封号、漏回[和与]客户资料流失[？?]',
-              '06': 'AI 客服机器人不是万能，但这几类重复问题交给它最划算',
-              '07': '从“能聊”到“能成交”：跨境客服的\\s?SCRM\\s?客户跟进怎么做[？?]',
-              '08': '在线客服系统选型清单：中小企业最容易被忽略的\\s?9\\s?个细节',
-              '09': '外贸\\s?WhatsApp\\s?客户不回消息[？?：:]\\s?7\\s?个跟进节奏与话术模板',
-              '10': '跨境客服首响时间怎么降[？?：:]\\s?5\\s?个动作(把\\s?30\\s?分钟压到\\s?5\\s?分钟)?',
-              '11': 'WhatsApp\\s?翻译软件怎么选[？?：:]\\s?6\\s?类方案对比(与\\s?4\\s?个避坑点)?',
-              '12': '免费在线客服系统怎么选[？?：:]\\s?(5\\s?类免费方案的)?隐藏限制清单',
-          }
+          PATS = [
+              ('客服回复慢、翻译成本高、账号到处切：出海团队该怎么把客户接待理顺[？?]', NEW['01']),
+              ('一个人做外贸客服，怎么同时接住\\s?WhatsApp、Telegram\\s?和网站询盘[？?]', NEW['02']),
+              ('独立站流量越来越贵，为什么你的询盘总在客服环节流失[？?]', NEW['03']),
+              ('200 个客户同时问价，客服怎么不崩', NEW['03']),
+              ('多平台聊天翻译软件怎么选？外贸团队重点看这\\s?7\\s?个功能', NEW['04']),
+              ('小语种客户来了，团队没人会外语怎么办', NEW['04']),
+              ('WhatsApp[/／]Telegram\\s?多账号管理：客服团队如何避免封号、漏回[和与]客户资料流失[？?]', NEW['05']),
+              ('WhatsApp 和 Telegram 双平台接待，怎么不来回切', NEW['05']),
+              ('AI 客服机器人不是万能，但这几类重复问题交给它最划算', NEW['06']),
+              ('客服 AI 到底能替人做什么', NEW['06']),
+              ('从“能聊”到“能成交”：跨境客服的\\s?SCRM\\s?客户跟进怎么做[？?]', NEW['07']),
+              ('SCRM 是什么，外贸团队需要吗', NEW['07']),
+              ('在线客服系统选型清单[：:]\\s?最容易被忽略的\\s?9\\s?个细节', NEW['08']),
+              ('外贸\\s?WhatsApp\\s?客户不回消息[？?：:]\\s?7\\s?个跟进节奏(与话术模板)?', NEW['09']),
+              ('跨境客服首响时间怎么降[？?：:]\\s?5\\s?个动作(把\\s?30\\s?分钟压到\\s?5\\s?分钟)?', NEW['10']),
+              ('WhatsApp\\s?翻译软件怎么选[？?：:]\\s?6\\s?类方案对比(与\\s?4\\s?个避坑点)?', NEW['11']),
+              ('免费在线客服系统怎么选[？?：:]\\s?(5\\s?类免费方案的)?隐藏限制清单', NEW['12']),
+          ]
+          def fix_anchor(m):
+              if m.group(3).strip() in ('实战文章', '出海客服实战'):
+                  return m.group(0)
+              return m.group(1) + NEW[m.group(2)] + m.group(4)
           n = 0
           for p in pathlib.Path('.').rglob('*.html'):
               if '.git' in p.parts:
                   continue
               s = p.read_text(encoding='utf-8', errors='ignore')
               s2 = s
-              for k in NEW:
-                  s2 = re.sub(PAT[k], NEW[k], s2)
+              for pat, new in PATS:
+                  s2 = re.sub(pat, new, s2)
+              s2 = re.sub(r'(<a href="[^"]*?articles/(\d\d)\.html"[^>]*>)([^<]+)(</a>)', fix_anchor, s2)
               if s2 != s:
                   p.write_text(s2, encoding='utf-8')
                   n += 1
@@ -67,8 +81,6 @@ jobs:
           idx = pathlib.Path('articles/index.html')
           if idx.exists():
               t = idx.read_text(encoding='utf-8')
-              for k in NEW:
-                  t = re.sub(r'(<a href="/articles/%s\.html">).*?(</a>)' % k, lambda m, v=NEW[k]: m.group(1) + v + m.group(2), t)
               t = t.replace('出海客服实战软文全辑（10 篇）', '出海客服实战软文全辑（12 篇）').replace('共 10 篇', '共 12 篇')
               if 'articles/11.html' not in t:
                   m = re.search(r'<li><a href="/articles/10\.html">.*?</li>', t)
@@ -78,10 +90,6 @@ jobs:
           PY
       - name: Commit generated static files
         run: |
-          cp -r _site/. .
-          rm -rf _site
-          touch .nojekyll
-          python seo_patch.py
           git config user.name github-actions
           git config user.email github-actions@github.com
           git add -A
