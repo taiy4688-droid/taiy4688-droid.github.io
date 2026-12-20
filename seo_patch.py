@@ -14,7 +14,7 @@ MARKER = '<section class="seo-extra">'
 REL_MARK = '<!-- related-seo -->'
 
 EXTRA = [
-    (SITE + "/articles/", "全部文章（18 篇）"),
+    (SITE + "/articles/", "全部文章（19 篇）"),
     (SITE + "/topics/whatsapp-fanyi.html", "WhatsApp 聊天翻译 5 种方案对比"),
     (SITE + "/topics/duopingtai-kefu.html", "多平台客服统一收件箱落地指南"),
     (SITE + "/faq.html", "出海客服常见问题 20 问"),
@@ -24,6 +24,7 @@ EXTRA = [
     (SITE + "/articles/s4-04.html", "跨境电商聊天翻译总翻车？人名、尺码、地址、颜色 4 类字段的校对清单（2026）"),
     (SITE + "/articles/s4-05.html", "跨境电商黑五网一客服怎么备战？旺季前 2 周要做的 6 件事（2026）"),
     (SITE + "/articles/s4-06.html", "客服离职交接怎么做？聊天记录、在跟客户、账号权限 3 步交接清单（2026）"),
+    (SITE + "/articles/s4-07.html", "跨境电商售后回访怎么做？提高复购的 5 个时机与回访话术模板（2026）"),
     (SITE + "/articles/12.html", "免费在线客服系统怎么选：隐藏限制清单"),
     (SITE + "/articles/11.html", "WhatsApp 翻译软件怎么选：6 类方案对比"),
     (SITE + "/articles/10.html", "跨境客服首响时间怎么降：5 个动作"),
@@ -33,7 +34,7 @@ EXTRA = [
 REL_LINKS = [
     ("../articles/09.html", "外贸 WhatsApp 客户不回消息？7 个跟进节奏与话术模板"),
     ("../articles/10.html", "跨境客服首响时间怎么降？5 个动作"),
-    ("../articles/11.html", "WhatsApp 翻译软件怎么选？6 类方案对比"),
+    ("../articles/11.html", "WhatsApp 翻译软件怎么选：6 类方案对比"),
     ("../articles/12.html", "免费在线客服系统怎么选？隐藏限制清单"),
     ("../articles/s4-01.html", "外贸客服常用英文话术有哪些？4 个场景 20 句模板"),
     ("../articles/s4-02.html", "在线客服系统免费试用怎么测？3 天测完 7 项功能检查清单"),
@@ -41,6 +42,7 @@ REL_LINKS = [
     ("../articles/s4-04.html", "跨境电商聊天翻译总翻车？4 类字段校对清单"),
     ("../articles/s4-05.html", "跨境电商黑五网一客服怎么备战？旺季前 2 周要做的 6 件事"),
     ("../articles/s4-06.html", "客服离职交接怎么做？3 步交接清单"),
+    ("../articles/s4-07.html", "跨境电商售后回访怎么做？5 个时机与回访话术模板"),
     ("../topics/whatsapp-fanyi.html", "WhatsApp 聊天翻译 5 种方案对比"),
     ("../faq.html", "出海客服常见问题 20 问"),
 ]
