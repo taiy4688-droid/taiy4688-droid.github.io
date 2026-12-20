@@ -14,7 +14,7 @@ MARKER = '<section class="seo-extra">'
 REL_MARK = '<!-- related-seo -->'
 
 EXTRA = [
-    (SITE + "/articles/", "全部文章（23 篇）"),
+    (SITE + "/articles/", "全部文章（25 篇）"),
     (SITE + "/topics/whatsapp-fanyi.html", "WhatsApp 聊天翻译 5 种方案对比"),
     (SITE + "/topics/duopingtai-kefu.html", "多平台客服统一收件箱落地指南"),
     (SITE + "/faq.html", "出海客服常见问题 20 问"),
@@ -29,6 +29,8 @@ EXTRA = [
     (SITE + "/articles/s4-09.html", "客服满意度调查怎么设计？CSAT 问卷、NPS 与回访问卷模板（2026）"),
     (SITE + "/articles/s4-10.html", "外贸电话和视频会议话术怎么说？开场、报价、结束 12 句英文模板（2026）"),
     (SITE + "/articles/s4-11.html", "客服早会怎么开？15 分钟站会流程、5 个必看数据与周例会模板（2026）"),
+    (SITE + "/articles/s4-12.html", "YouTube 视频评论怎么回复？外贸工厂用评论接询盘的 5 个做法（2026）"),
+    (SITE + "/articles/s4-13.html", "跨境客服远程办公怎么管？居家客服团队必设的 6 个在线客服系统规则（2026）"),
     (SITE + "/articles/12.html", "免费在线客服系统怎么选：隐藏限制清单"),
     (SITE + "/articles/11.html", "WhatsApp 翻译软件怎么选：6 类方案对比"),
     (SITE + "/articles/10.html", "跨境客服首响时间怎么降：5 个动作"),
@@ -51,6 +53,8 @@ REL_LINKS = [
     ("../articles/s4-09.html", "客服满意度调查怎么设计？CSAT 问卷、NPS 与回访问卷模板"),
     ("../articles/s4-10.html", "外贸电话和视频会议话术怎么说？开场、报价、结束 12 句英文模板"),
     ("../articles/s4-11.html", "客服早会怎么开？15 分钟站会流程与周例会模板"),
+    ("../articles/s4-12.html", "YouTube 视频评论怎么回复？外贸工厂用评论接询盘的 5 个做法"),
+    ("../articles/s4-13.html", "跨境客服远程办公怎么管？居家客服团队必设的 6 条在线客服系统规则"),
     ("../topics/whatsapp-fanyi.html", "WhatsApp 聊天翻译 5 种方案对比"),
     ("../faq.html", "出海客服常见问题 20 问"),
 ]
