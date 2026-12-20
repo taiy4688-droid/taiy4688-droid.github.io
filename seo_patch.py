@@ -14,7 +14,7 @@ MARKER = '<section class="seo-extra">'
 REL_MARK = '<!-- related-seo -->'
 
 EXTRA = [
-    (SITE + "/articles/", "全部文章（27 篇）"),
+    (SITE + "/articles/", "全部文章（29 篇）"),
     (SITE + "/topics/whatsapp-fanyi.html", "WhatsApp 聊天翻译 5 种方案对比"),
     (SITE + "/topics/duopingtai-kefu.html", "多平台客服统一收件箱落地指南"),
     (SITE + "/faq.html", "出海客服常见问题 20 问"),
@@ -33,6 +33,8 @@ EXTRA = [
     (SITE + "/articles/s4-13.html", "跨境客服远程办公怎么管？居家客服团队必设的 6 个在线客服系统规则（2026）"),
     (SITE + "/articles/s4-14.html", "WhatsApp 换电脑聊天记录怎么迁移？外贸客服不丢客户的 5 步（2026）"),
     (SITE + "/articles/s4-15.html", "客户问「Are you a factory or trading company?」怎么回？5 种英文回答思路（2026）"),
+    (SITE + "/articles/s4-16.html", "WhatsApp 阿拉伯语怎么翻译？中东客户沟通 5 个细节（2026）"),
+    (SITE + "/articles/s4-17.html", "外贸客户要公司简介英文怎么写？5 段式模板与常见错误（2026）"),
     (SITE + "/articles/12.html", "免费在线客服系统怎么选：隐藏限制清单"),
     (SITE + "/articles/11.html", "WhatsApp 翻译软件怎么选：6 类方案对比"),
     (SITE + "/articles/10.html", "跨境客服首响时间怎么降：5 个动作"),
@@ -59,6 +61,8 @@ REL_LINKS = [
     ("../articles/s4-13.html", "跨境客服远程办公怎么管？居家客服团队必设的 6 条在线客服系统规则"),
     ("../articles/s4-14.html", "WhatsApp 换电脑聊天记录怎么迁移？外贸客服不丢客户的 5 步"),
     ("../articles/s4-15.html", "客户问「Are you a factory or trading company?」怎么回？5 种英文回答思路"),
+    ("../articles/s4-16.html", "WhatsApp 阿拉伯语怎么翻译？中东客户沟通 5 个细节"),
+    ("../articles/s4-17.html", "外贸客户要公司简介英文怎么写？5 段式模板与常见错误"),
     ("../topics/whatsapp-fanyi.html", "WhatsApp 聊天翻译 5 种方案对比"),
     ("../faq.html", "出海客服常见问题 20 问"),
 ]
