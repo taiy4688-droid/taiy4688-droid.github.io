@@ -14,7 +14,7 @@ MARKER = '<section class="seo-extra">'
 REL_MARK = '<!-- related-seo -->'
 
 EXTRA = [
-    (SITE + "/articles/", "全部文章（16 篇）"),
+    (SITE + "/articles/", "全部文章（17 篇）"),
     (SITE + "/topics/whatsapp-fanyi.html", "WhatsApp 聊天翻译 5 种方案对比"),
     (SITE + "/topics/duopingtai-kefu.html", "多平台客服统一收件箱落地指南"),
     (SITE + "/faq.html", "出海客服常见问题 20 问"),
@@ -22,6 +22,7 @@ EXTRA = [
     (SITE + "/articles/s4-02.html", "在线客服系统免费试用怎么测？3 天测完 7 项功能的检查清单（2026）"),
     (SITE + "/articles/s4-03.html", "跨境电商退换货政策怎么写？英文模板 + 减少纠纷的 5 个细节（2026）"),
     (SITE + "/articles/s4-04.html", "跨境电商聊天翻译总翻车？人名、尺码、地址、颜色 4 类字段的校对清单（2026）"),
+    (SITE + "/articles/s4-05.html", "跨境电商黑五网一客服怎么备战？旺季前 2 周要做的 6 件事（2026）"),
     (SITE + "/articles/12.html", "免费在线客服系统怎么选：隐藏限制清单"),
     (SITE + "/articles/11.html", "WhatsApp 翻译软件怎么选：6 类方案对比"),
     (SITE + "/articles/10.html", "跨境客服首响时间怎么降：5 个动作"),
@@ -37,6 +38,7 @@ REL_LINKS = [
     ("../articles/s4-02.html", "在线客服系统免费试用怎么测？3 天测完 7 项功能检查清单"),
     ("../articles/s4-03.html", "跨境电商退换货政策怎么写？英文模板 + 5 个细节"),
     ("../articles/s4-04.html", "跨境电商聊天翻译总翻车？4 类字段校对清单"),
+    ("../articles/s4-05.html", "跨境电商黑五网一客服怎么备战？旺季前 2 周要做的 6 件事"),
     ("../topics/whatsapp-fanyi.html", "WhatsApp 聊天翻译 5 种方案对比"),
     ("../faq.html", "出海客服常见问题 20 问"),
 ]
