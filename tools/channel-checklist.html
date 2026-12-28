@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>独立站客服渠道怎么接？网站聊天组件与多渠道接入检查清单</title>
+<meta name="description" content="面向独立站和跨境卖家的客服渠道接入检查清单：逐项核对网站聊天组件、邮件、WhatsApp、Telegram 与海外社媒承接，自动统计进度并导出报告。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://taiy4688-droid.github.io/tools/channel-checklist.html">
+<meta property="og:title" content="独立站客服渠道怎么接？网站聊天组件与多渠道接入检查清单">
+<meta property="og:description" content="逐项核对网站聊天、邮件、WhatsApp、Telegram 与社媒承接，自动统计进度并导出报告。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://taiy4688-droid.github.io/tools/channel-checklist.html">
+<style>
+:root{--bg:#f5f8fb;--card:#fff;--ink:#0f172a;--muted:#5b6577;--line:#dfe5ef;--brand:#1769e0;--brand-dark:#0e4fb5;--ok:#0b8a64;--warn:#9a5b13;--radius:16px;--shadow:0 10px 30px rgba(15,23,42,.07)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(180deg,#edf5ff 0,#f7f9fc 290px,#f7f9fc 100%);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
+a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline}
+.topbar{background:rgba(255,255,255,.9);border-bottom:1px solid rgba(223,229,239,.85);backdrop-filter:blur(10px)}.topbar-inner{width:min(960px,calc(100% - 32px));margin:0 auto;min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:800;color:var(--ink);letter-spacing:-.01em}.nav{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.wrap{width:min(960px,calc(100% - 32px));margin:0 auto;padding:34px 0 52px}.hero{margin-bottom:22px}.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--brand-dark);background:#e3efff;padding:5px 11px;border-radius:999px}.hero h1{font-size:clamp(27px,4.4vw,41px);line-height:1.2;margin:14px 0 10px;letter-spacing:-.03em}.hero p{color:var(--muted);font-size:16px;max-width:790px;margin:0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 24px;margin-bottom:18px}.progress-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:10px}.progress-top strong{font-size:17px}.progress-top span{color:var(--muted);font-size:14px}.bar{height:12px;border-radius:999px;background:#e8eef7;overflow:hidden}.bar>i{display:block;width:0;height:100%;border-radius:999px;background:linear-gradient(90deg,#1769e0,#0b8a64);transition:width .25s ease}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.btn{border:0;border-radius:10px;padding:10px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}.btn.primary{background:var(--brand);color:#fff}.btn.primary:hover{background:var(--brand-dark)}.btn.ghost{background:#eef3fa;color:var(--ink)}.btn.ghost:hover{background:#e3ebf6}
+.group{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden}.group h2{margin:0;padding:15px 18px;font-size:16px;background:#f7faff;border-bottom:1px solid #e4ebf5}.items{padding:4px 10px 8px}.item{display:flex;gap:11px;align-items:flex-start;padding:11px 8px;border-bottom:1px solid #edf1f7;cursor:pointer}.item:last-child{border-bottom:0}.item input{margin:4px 0 0;width:18px;height:18px;accent-color:var(--brand);flex:0 0 auto}.item span{font-size:15px}.item small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}.item input:checked + .txt > .main{color:#64748b;text-decoration:line-through;text-decoration-color:#9fb2cb}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);background:#0f172a;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:9}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.note{margin:14px 0 0;color:var(--muted);font-size:13px}
+footer{margin-top:30px;border-top:1px solid var(--line);padding:22px 0 10px;color:var(--muted);font-size:14px}footer p{margin:6px 0}.back{display:inline-block;margin-top:8px}
+@media(max-width:720px){.wrap{padding-top:24px}.panel{padding:18px}.item span{font-size:14.5px}.nav{font-size:13px;gap:10px}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="../index.html">出海客服实用工具</a><nav class="nav"><a href="whatsapp-link-generator.html">WhatsApp 链接生成器</a><a href="channel-checklist.html">渠道接入检查清单</a><a href="response-time-calculator.html">响应时间计算器</a></nav></div></header>
+<main class="wrap">
+<section class="hero">
+  <span class="eyebrow">免费 · 自动保存 · 可导出报告</span>
+  <h1>独立站客服渠道接入检查清单</h1>
+  <p>网站聊天、邮件、WhatsApp、Telegram 和海外社媒，到底有没有真正接住客户？按下面 19 项逐条核对。勾选进度会保存在当前浏览器，也可以复制未完成项或下载整份报告。</p>
+</section>
+
+<section class="panel" aria-label="检查进度">
+  <div class="progress-top"><strong id="progressText">已完成 0 / 19 项</strong><span id="percentText">0%</span></div>
+  <div class="bar"><i id="barFill"></i></div>
+  <div class="actions">
+    <button type="button" class="btn primary" id="copyLeft">复制未完成项</button>
+    <button type="button" class="btn ghost" id="downloadBtn">下载完整报告</button>
+    <button type="button" class="btn ghost" id="resetBtn">重置勾选</button>
+  </div>
+  <p class="note">进度只保存在当前浏览器，不会上传。正式上线前，请用真实手机和电脑分别发一条测试消息。</p>
+</section>
+
+<section id="checklist" aria-label="客服渠道检查清单"></section>
+
+<footer>
+  <p>相关工具：<a href="whatsapp-link-generator.html">WhatsApp 客服链接生成器</a> · <a href="response-time-calculator.html">客服响应时间计算器</a></p>
+  <p>延伸了解：<a href="https://www.chatdet.net/" target="_blank" rel="noopener">ChatDet 在线客服系统</a> · <a href="https://www.kdchat.top/" target="_blank" rel="noopener">口袋翻译</a></p>
+  <a class="back" href="../index.html">← 返回工具首页</a>
+</footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  var groups=[
+    {title:'一、网站聊天组件',items:[
+      {id:'c01',text:'在价格页、产品详情页和物流说明页放置聊天入口，避免全站遮挡式弹窗'},
+      {id:'c02',text:'设置欢迎语与常见问题快捷回复，覆盖运费、时效、规格和售后'},
+      {id:'c03',text:'用手机和电脑分别测试聊天窗口的显示、加载速度与提交动作'},
+      {id:'c04',text:'配置离线留言，自动收集邮箱或订单号，并告诉客户下次回复时间'}
+    ]},
+    {title:'二、邮件与统一收件箱',items:[
+      {id:'c05',text:'把客服邮箱接入统一收件箱，避免多人登录同一邮箱造成重复回复'},
+      {id:'c06',text:'设置邮件自动确认，让客户知道邮件已收到以及预计回复时效'},
+      {id:'c07',text:'把邮件、聊天记录与订单信息放在同一个客户资料下，减少来回查找'}
+    ]},
+    {title:'三、WhatsApp 与 Telegram',items:[
+      {id:'c08',text:'使用官方 WhatsApp Business 或合规客服工具承接客户，不群发、不骚扰'},
+      {id:'c09',text:'生成并测试带预填消息的 wa.me 链接，确认手机端可以正常打开'},
+      {id:'c10',text:'Telegram 只承接主动咨询的客户，明确保存聊天记录与客户来源'}
+    ]},
+    {title:'四、海外社媒消息',items:[
+      {id:'c11',text:'Messenger 和 Instagram 私信接入统一收件箱，或明确安排专人值班'},
+      {id:'c12',text:'YouTube 评论设置常见问题回复，并引导有采购意向的客户转到网站客服'},
+      {id:'c13',text:'为网站、邮件、WhatsApp、Telegram、社媒分别设置来源标签，便于复盘'}
+    ]},
+    {title:'五、客户资料与跟进',items:[
+      {id:'c14',text:'记录客户来源页面、访问页面、国家或时区，以及核心需求'},
+      {id:'c15',text:'为高意向客户设置下一次跟进时间和负责人，避免聊完就断'},
+      {id:'c16',text:'邮箱、订单号和内部备注只在后台可见，不直接公开到网站前端'}
+    ]},
+    {title:'六、上线前自检',items:[
+      {id:'c17',text:'用真实手机和电脑各发一条消息，确认收件、提醒和回复链路正常'},
+      {id:'c18',text:'明确高峰期与离线时段的值班安排，写清转交规则'},
+      {id:'c19',text:'每周复盘首次响应时间、漏回数量和重复问题占比三项指标'}
+    ]}
+  ];
+  var allItems=[]; groups.forEach(function(g){ g.items.forEach(function(it){ it.group=g.title; allItems.push(it); }); });
+  var key='chatdet-channel-checklist-v1';
+  var saved={};
+  try{ var raw=localStorage.getItem(key); if(raw){ JSON.parse(raw).forEach(function(id){ saved[id]=true; }); } }catch(e){}
+  var container=document.getElementById('checklist');
+  groups.forEach(function(g){
+    var sec=document.createElement('section'); sec.className='group';
+    var h=document.createElement('h2'); h.textContent=g.title; sec.appendChild(h);
+    var box=document.createElement('div'); box.className='items';
+    g.items.forEach(function(it){
+      var label=document.createElement('label'); label.className='item';
+      var input=document.createElement('input'); input.type='checkbox'; input.id=it.id; input.checked=!!saved[it.id];
+      var span=document.createElement('span'); span.className='txt';
+      var main=document.createElement('span'); main.className='main'; main.textContent=it.text;
+      span.appendChild(main); label.appendChild(input); label.appendChild(span); box.appendChild(label);
+    });
+    sec.appendChild(box); container.appendChild(sec);
+  });
+  var inputs=Array.prototype.slice.call(container.querySelectorAll('input[type=checkbox]'));
+  var progressText=document.getElementById('progressText'), percentText=document.getElementById('percentText'), barFill=document.getElementById('barFill');
+  var toast=document.getElementById('toast');
+  function save(){ var ids=[]; inputs.forEach(function(i){ if(i.checked) ids.push(i.id); }); try{ localStorage.setItem(key,JSON.stringify(ids)); }catch(e){} }
+  function refresh(){
+    var done=inputs.filter(function(i){ return i.checked; }).length, total=inputs.length, pct=Math.round(done/total*100);
+    progressText.textContent='已完成 '+done+' / '+total+' 项';
+    percentText.textContent=pct+'%'; barFill.style.width=pct+'%';
+  }
+  inputs.forEach(function(i){ i.addEventListener('change',function(){ save(); refresh(); }); });
+  function showToast(t){ toast.textContent=t; toast.classList.add('show'); setTimeout(function(){ toast.classList.remove('show'); },1600); }
+  function copyText(text){
+    if(navigator.clipboard && window.isSecureContext){ return navigator.clipboard.writeText(text); }
+    return new Promise(function(resolve,reject){
+      try{ var ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); var ok=document.execCommand('copy'); document.body.removeChild(ta); ok?resolve():reject(new Error('copy failed')); }catch(e){ reject(e); }
+    });
+  }
+  function buildReport(onlyLeft){
+    var done=inputs.filter(function(i){ return i.checked; }).length;
+    var lines=['独立站客服渠道接入检查清单','完成进度：'+done+' / '+allItems.length,'导出时间：'+new Date().toLocaleString('zh-CN')];
+    groups.forEach(function(g){
+      var rows=g.items.filter(function(it){ var el=document.getElementById(it.id); return onlyLeft ? !el.checked : true; });
+      if(!rows.length) return;
+      lines.push(''); lines.push(g.title);
+      rows.forEach(function(it){ var el=document.getElementById(it.id); lines.push((el.checked?'[x] ':'[ ] ')+it.text); });
+    });
+    if(onlyLeft && done===allItems.length) lines.push('','全部项目已完成。');
+    return lines.join('\n');
+  }
+  document.getElementById('copyLeft').addEventListener('click',function(){
+    var text=buildReport(true);
+    copyText(text).then(function(){ showToast('已复制未完成项'); }).catch(function(){ showToast('复制失败，请使用下载报告'); });
+  });
+  document.getElementById('downloadBtn').addEventListener('click',function(){
+    var blob=new Blob([buildReport(false)+'\n'],{type:'text/plain;charset=utf-8'});
+    var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='独立站客服渠道接入检查清单.txt'; document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(function(){ URL.revokeObjectURL(a.href); },1000);
+  });
+  document.getElementById('resetBtn').addEventListener('click',function(){
+    inputs.forEach(function(i){ i.checked=false; }); save(); refresh(); showToast('已重置');
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
