@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhatsApp 客服链接怎么生成？带预填消息的 wa.me 链接生成器</title>
+<meta name="description" content="输入国家区号和手机号，快速生成可复制的 WhatsApp 客服链接（wa.me），支持预填询价、物流或售后消息，无需安装软件。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://taiy4688-droid.github.io/tools/whatsapp-link-generator.html">
+<meta property="og:title" content="WhatsApp 客服链接怎么生成？带预填消息的 wa.me 链接生成器">
+<meta property="og:description" content="输入国家区号和手机号，快速生成可复制的 WhatsApp 客服链接，支持预填聊天消息。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://taiy4688-droid.github.io/tools/whatsapp-link-generator.html">
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#0f172a;--muted:#5c6678;--line:#dfe5ef;--brand:#1769e0;--brand-dark:#0e4fb5;--ok:#0b8a64;--soft:#eef5ff;--radius:16px;--shadow:0 10px 30px rgba(15,23,42,.07)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(180deg,#eef5ff 0,#f7f9fc 280px,#f7f9fc 100%);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
+a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline}
+.topbar{background:rgba(255,255,255,.9);border-bottom:1px solid rgba(223,229,239,.85);backdrop-filter:blur(10px)}.topbar-inner{width:min(960px,calc(100% - 32px));margin:0 auto;min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:800;color:var(--ink);letter-spacing:-.01em}.nav{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.wrap{width:min(960px,calc(100% - 32px));margin:0 auto;padding:34px 0 52px}.hero{margin-bottom:22px}.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--brand-dark);background:#e4efff;padding:5px 11px;border-radius:999px}.hero h1{font-size:clamp(28px,4.5vw,42px);line-height:1.2;margin:14px 0 10px;letter-spacing:-.03em}.hero p{color:var(--muted);font-size:16px;max-width:760px;margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field{display:flex;flex-direction:column;gap:7px}.field label{font-size:14px;font-weight:700}.field small{color:var(--muted);font-size:12.5px}.field input,.field textarea{width:100%;border:1px solid #cdd7e5;border-radius:11px;padding:12px 13px;font:inherit;color:var(--ink);background:#fff;outline:none;transition:border-color .15s,box-shadow .15s}.field input:focus,.field textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(23,105,224,.13)}.field textarea{min-height:108px;resize:vertical}
+.full{grid-column:1/-1}.presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.presets button{border:1px solid #c9d8ee;background:#f7faff;color:var(--brand-dark);padding:6px 11px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}.presets button:hover{background:#e8f1ff}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.btn{border:0;border-radius:11px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer;transition:transform .05s,background .15s}.btn:active{transform:translateY(1px)}.btn.primary{background:var(--brand);color:#fff}.btn.primary:hover{background:var(--brand-dark)}.btn.ghost{background:#eef3fa;color:var(--ink)}.btn.ghost:hover{background:#e3ebf6}.btn:disabled{opacity:.48;cursor:not-allowed}
+.result{margin-top:20px;background:#f7fbff;border:1px solid #cfe0f7;border-radius:13px;padding:16px}.result-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:9px}.result-head strong{font-size:14px}.status{font-size:12.5px;color:var(--muted)}.link-box{display:flex;gap:8px}.link-box input{flex:1;min-width:0;border:1px solid #b9cde8;border-radius:10px;padding:11px 12px;background:#fff;color:#123b5e;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}.copy-btn{border:0;border-radius:10px;padding:0 15px;background:#0f172a;color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}.copy-btn:disabled{opacity:.45;cursor:not-allowed}.hint{margin:10px 0 0;color:var(--muted);font-size:13px}
+.info{margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.info .mini{background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:14px;padding:16px}.mini h3{margin:0 0 5px;font-size:15px}.mini p{margin:0;color:var(--muted);font-size:13.5px}
+footer{margin-top:32px;border-top:1px solid var(--line);padding:22px 0 10px;color:var(--muted);font-size:14px}footer p{margin:6px 0}.back{display:inline-block;margin-top:8px}
+@media(max-width:720px){.grid,.info{grid-template-columns:1fr}.link-box{flex-direction:column}.copy-btn{padding:10px 14px}.card{padding:18px}.nav{font-size:13px;gap:10px}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="../index.html">出海客服实用工具</a><nav class="nav"><a href="whatsapp-link-generator.html">WhatsApp 链接生成器</a><a href="channel-checklist.html">渠道接入检查清单</a><a href="response-time-calculator.html">响应时间计算器</a></nav></div></header>
+<main class="wrap">
+<section class="hero">
+  <span class="eyebrow">免费 · 即开即用 · 无需登录</span>
+  <h1>WhatsApp 客服链接生成器</h1>
+  <p>输入国家区号和手机号，生成可以放进独立站、邮件签名或社媒简介的 WhatsApp 客服链接。支持预填客户咨询内容，客户打开后只需点击发送。</p>
+</section>
+
+<section class="card" aria-label="WhatsApp 客服链接表单">
+  <div class="grid">
+    <div class="field">
+      <label for="cc">国家区号（不含 +）</label>
+      <input id="cc" inputmode="numeric" autocomplete="tel-country-code" value="86" placeholder="例如 86、1、44">
+      <small>中国内地填 86，美国/加拿大填 1，英国填 44。</small>
+    </div>
+    <div class="field">
+      <label for="phone">WhatsApp 手机号</label>
+      <input id="phone" inputmode="numeric" autocomplete="tel" placeholder="例如 13800138000">
+      <small>不含空格、横线或开头的 0，最多合计 15 位数字。</small>
+    </div>
+    <div class="field full">
+      <label for="message">预填消息（可选）</label>
+      <textarea id="message" placeholder="客户打开聊天后自动出现在输入框里的文字">你好，我想了解这个产品，请发一下资料和运费。</textarea>
+      <div class="presets" aria-label="消息模板">
+        <button type="button" data-msg="你好，我想了解这个产品，请发一下资料和运费。">售前咨询</button>
+        <button type="button" data-msg="你好，我想查询订单的发货时间和物流轨迹。">物流查询</button>
+        <button type="button" data-msg="你好，我收到的商品有问题，需要申请售后处理。">售后支持</button>
+      </div>
+    </div>
+  </div>
+  <div class="actions">
+    <button type="button" class="btn ghost" id="openBtn">打开链接测试</button>
+    <button type="button" class="btn ghost" id="downloadBtn">下载 TXT</button>
+  </div>
+
+  <div class="result">
+    <div class="result-head"><strong>生成的客服链接</strong><span class="status" id="status" aria-live="polite">请输入手机号</span></div>
+    <div class="link-box">
+      <input id="result" readonly aria-label="生成的 WhatsApp 客服链接" placeholder="https://wa.me/...">
+      <button type="button" class="copy-btn" id="copyBtn" disabled>复制链接</button>
+    </div>
+    <p class="hint">链接打开后不会自动发送消息，客户仍需在 WhatsApp 中点击发送。请确认手机号已开通 WhatsApp 并能正常接收客户消息。</p>
+  </div>
+</section>
+
+<section class="info" aria-label="使用说明">
+  <div class="mini"><h3>独立站咨询入口</h3><p>放到按钮或联系方式区，客户点击后直接进入你的 WhatsApp 对话。</p></div>
+  <div class="mini"><h3>邮件与报价单</h3><p>在邮件签名或报价单底部放链接，海外客户不必手动保存号码。</p></div>
+  <div class="mini"><h3>渠道来源好区分</h3><p>可为售前、物流、售后设置不同的预填消息，收到首句就能判断意图。</p></div>
+</section>
+
+<footer>
+  <p>相关工具：<a href="channel-checklist.html">独立站客服渠道接入检查清单</a> · <a href="response-time-calculator.html">客服响应时间计算器</a></p>
+  <p>延伸了解：<a href="https://www.chatdet.net/" target="_blank" rel="noopener">ChatDet 在线客服系统</a> · <a href="https://www.kdchat.top/" target="_blank" rel="noopener">口袋翻译</a></p>
+  <a class="back" href="../index.html">← 返回工具首页</a>
+</footer>
+</main>
+<script>
+(function(){
+  var cc=document.getElementById('cc'), phone=document.getElementById('phone'), msg=document.getElementById('message');
+  var result=document.getElementById('result'), status=document.getElementById('status');
+  var copyBtn=document.getElementById('copyBtn'), openBtn=document.getElementById('openBtn'), downloadBtn=document.getElementById('downloadBtn');
+
+  function makeLink(){
+    var c=cc.value.replace(/\D/g,'').replace(/^0+/,'');
+    var p=phone.value.replace(/\D/g,'').replace(/^0+/,'');
+    var total=c.length+p.length;
+    if(!c || !p || p.length<6 || total<7 || total>15) return '';
+    var url='https://wa.me/'+c+p;
+    var text=msg.value.trim();
+    if(text) url+='?text='+encodeURIComponent(text);
+    return url;
+  }
+  function refresh(){
+    var url=makeLink();
+    result.value=url;
+    var has=!!url;
+    copyBtn.disabled=!has; openBtn.disabled=!has; downloadBtn.disabled=!has;
+    var c=cc.value.replace(/\D/g,''), p=phone.value.replace(/\D/g,'');
+    if(!c || !p) status.textContent='请输入区号和手机号';
+    else if(p.length<6 || c.length+p.length<7) status.textContent='号码位数不足';
+    else if(c.length+p.length>15) status.textContent='号码超过 15 位';
+    else status.textContent='格式正确，链接已生成';
+  }
+  function copyText(text){
+    if(navigator.clipboard && window.isSecureContext){ return navigator.clipboard.writeText(text); }
+    return new Promise(function(resolve,reject){
+      try{ var ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); var ok=document.execCommand('copy'); document.body.removeChild(ta); ok?resolve():reject(new Error('copy failed')); }catch(e){ reject(e); }
+    });
+  }
+  function flash(btn, label){
+    var old=btn.textContent; btn.textContent=label;
+    setTimeout(function(){ btn.textContent=old; }, 1500);
+  }
+  [cc,phone,msg].forEach(function(el){ el.addEventListener('input',refresh); });
+  document.querySelectorAll('.presets button').forEach(function(b){ b.addEventListener('click',function(){ msg.value=b.dataset.msg; refresh(); msg.focus(); }); });
+  copyBtn.addEventListener('click',function(){ if(!result.value) return; copyText(result.value).then(function(){ flash(copyBtn,'已复制'); }).catch(function(){ result.select(); document.execCommand('copy'); flash(copyBtn,'已复制'); }); });
+  openBtn.addEventListener('click',function(){ if(result.value) window.open(result.value,'_blank','noopener'); });
+  downloadBtn.addEventListener('click',function(){
+    if(!result.value) return;
+    var content='WhatsApp 客服链接\n'+result.value+'\n\n预填消息：\n'+(msg.value.trim()||'（无）')+'\n';
+    var blob=new Blob([content],{type:'text/plain;charset=utf-8'});
+    var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='whatsapp-kefu-link.txt'; document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(function(){ URL.revokeObjectURL(a.href); },1000);
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
