@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>客服响应时间怎么算？首响与多轮响应统计计算器</title>
+<meta name="description" content="输入首条消息和首次回复时间计算客服首响，或粘贴多轮回复用时统计平均响应、中位数、最慢一次和 SLA 达标率，支持复制与下载报告。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://taiy4688-droid.github.io/tools/response-time-calculator.html">
+<meta property="og:title" content="客服响应时间怎么算？首响与多轮响应统计计算器">
+<meta property="og:description" content="计算客服首次响应时间，统计多轮平均响应、中位数、最慢一次与达标率。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://taiy4688-droid.github.io/tools/response-time-calculator.html">
+<style>
+:root{--bg:#f5f8fb;--card:#fff;--ink:#0f172a;--muted:#5b6577;--line:#dfe5ef;--brand:#1769e0;--brand-dark:#0e4fb5;--ok:#0b8a64;--bad:#b42318;--radius:16px;--shadow:0 10px 30px rgba(15,23,42,.07)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(180deg,#edf5ff 0,#f7f9fc 290px,#f7f9fc 100%);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
+a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline}
+.topbar{background:rgba(255,255,255,.9);border-bottom:1px solid rgba(223,229,239,.85);backdrop-filter:blur(10px)}.topbar-inner{width:min(960px,calc(100% - 32px));margin:0 auto;min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:800;color:var(--ink);letter-spacing:-.01em}.nav{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.wrap{width:min(960px,calc(100% - 32px));margin:0 auto;padding:34px 0 52px}.hero{margin-bottom:22px}.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--brand-dark);background:#e3efff;padding:5px 11px;border-radius:999px}.hero h1{font-size:clamp(27px,4.4vw,41px);line-height:1.2;margin:14px 0 10px;letter-spacing:-.03em}.hero p{color:var(--muted);font-size:16px;max-width:790px;margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 24px;margin-bottom:18px}.card h2{margin:0 0 4px;font-size:20px;letter-spacing:-.01em}.lead{margin:0 0 16px;color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:14px;font-weight:700}.field input,.field textarea,.field select{width:100%;border:1px solid #cdd7e5;border-radius:11px;padding:11px 12px;font:inherit;color:var(--ink);background:#fff;outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(23,105,224,.13)}.field textarea{min-height:132px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px}.full{grid-column:1/-1}.hint{color:var(--muted);font-size:12.5px;margin:4px 0 0}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.btn{border:0;border-radius:10px;padding:10px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}.btn.primary{background:var(--brand);color:#fff}.btn.primary:hover{background:var(--brand-dark)}.btn.ghost{background:#eef3fa;color:var(--ink)}.btn.ghost:hover{background:#e3ebf6}
+.output{margin-top:16px;border:1px solid #cfe0f7;background:#f8fbff;border-radius:13px;padding:16px}.big{font-size:27px;font-weight:800;line-height:1.25;letter-spacing:-.02em;margin:0}.sub{margin:4px 0 0;color:var(--muted);font-size:13.5px}.badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12.5px;font-weight:700;margin-top:8px}.badge.ok{background:#e3f7ef;color:var(--ok)}.badge.bad{background:#fdeceb;color:var(--bad)}.badge.wait{background:#eef3fa;color:var(--muted)}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.metric{border:1px solid #dbe6f3;background:#fff;border-radius:12px;padding:12px 13px}.metric b{display:block;font-size:13px;color:var(--muted);font-weight:600}.metric span{display:block;font-size:19px;font-weight:800;margin-top:2px}.metric em{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:2px}
+.explain{margin-top:18px;background:rgba(255,255,255,.78);border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:var(--muted);font-size:13.5px}.explain strong{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);background:#0f172a;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:9}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{margin-top:30px;border-top:1px solid var(--line);padding:22px 0 10px;color:var(--muted);font-size:14px}footer p{margin:6px 0}.back{display:inline-block;margin-top:8px}
+@media(max-width:720px){.grid,.metrics{grid-template-columns:1fr 1fr}.full{grid-column:1/-1}.wrap{padding-top:24px}.card{padding:18px}.nav{font-size:13px;gap:10px}}
+@media(max-width:480px){.metrics{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="../index.html">出海客服实用工具</a><nav class="nav"><a href="whatsapp-link-generator.html">WhatsApp 链接生成器</a><a href="channel-checklist.html">渠道接入检查清单</a><a href="response-time-calculator.html">响应时间计算器</a></nav></div></header>
+<main class="wrap">
+<section class="hero">
+  <span class="eyebrow">免费 · 自动计算 · 可导出</span>
+  <h1>客服响应时间计算器</h1>
+  <p>先用两个时间点算出首次响应，再把多轮对话中的回复用时粘进来，查看平均响应、中位数、最慢一次和达标率。数据只在本地计算，不上传。</p>
+</section>
+
+<section class="card" aria-label="首次响应时间计算">
+  <h2>一、按时间计算首次响应</h2>
+  <p class="lead">填入客户发出首条消息的时间与客服首次回复时间，跨天也会自动处理。</p>
+  <div class="grid">
+    <div class="field"><label for="startTime">客户首条消息时间</label><input id="startTime" type="datetime-local"></div>
+    <div class="field"><label for="replyTime">客服首次回复时间</label><input id="replyTime" type="datetime-local"></div>
+    <div class="field"><label for="sla1">首响目标（分钟）</label><select id="sla1"><option value="1">1 分钟</option><option value="3">3 分钟</option><option value="5" selected>5 分钟</option><option value="10">10 分钟</option><option value="15">15 分钟</option><option value="30">30 分钟</option></select></div>
+  </div>
+  <div class="output" aria-live="polite">
+    <p class="big" id="firstResp">等待输入</p>
+    <p class="sub" id="firstRespSub">填入左右两个时间后自动计算首响。</p>
+    <span class="badge wait" id="firstBadge">未计算</span>
+  </div>
+</section>
+
+<section class="card" aria-label="多轮响应统计">
+  <h2>二、多轮回复用时统计</h2>
+  <p class="lead">每行填一条回复用时，也支持逗号或分号分隔。格式可用「45秒」「1分20秒」「1:20」或直接填秒数。</p>
+  <div class="grid">
+    <div class="field full"><label for="durations">每条回复用时</label><textarea id="durations" placeholder="45秒&#10;1分20秒&#10;2:30&#10;90"></textarea><p class="hint">示例：4 条数据分别表示 45 秒、80 秒、150 秒、90 秒。</p></div>
+    <div class="field"><label for="sla2">响应达标线</label><select id="sla2"><option value="1">≤ 1 分钟</option><option value="3">≤ 3 分钟</option><option value="5" selected>≤ 5 分钟</option><option value="10">≤ 10 分钟</option><option value="15">≤ 15 分钟</option><option value="30">≤ 30 分钟</option></select></div>
+  </div>
+  <div class="actions">
+    <button type="button" class="btn primary" id="copyBtn">复制统计结果</button>
+    <button type="button" class="btn ghost" id="downloadBtn">下载 TXT</button>
+    <button type="button" class="btn ghost" id="exampleBtn">填入示例</button>
+    <button type="button" class="btn ghost" id="clearBtn">清空</button>
+  </div>
+  <div class="output" aria-live="polite">
+    <p class="big" id="statHeadline">等待输入</p>
+    <p class="sub" id="statSub">至少输入一条有效用时后显示统计结果。</p>
+    <div class="metrics">
+      <div class="metric"><b>有效条数</b><span id="mCount">—</span><em>无效格式会被忽略</em></div>
+      <div class="metric"><b>平均响应</b><span id="mAvg">—</span><em id="mAvgSec"></em></div>
+      <div class="metric"><b>中位数</b><span id="mMedian">—</span><em id="mMedianSec"></em></div>
+      <div class="metric"><b>最快一次</b><span id="mMin">—</span><em></em></div>
+      <div class="metric"><b>最慢一次</b><span id="mMax">—</span><em></em></div>
+      <div class="metric"><b>达标率</b><span id="mRate">—</span><em id="mPass"></em></div>
+    </div>
+    <p class="sub" id="invalidNote" style="margin-top:10px"></p>
+  </div>
+</section>
+
+<section class="explain">
+  <strong>口径说明：</strong>首次响应指客户发出首条消息到客服首次人工回复的时间；多轮统计只计算你粘贴的回复用时，不包含客户等待以外的其他时间。建议把机器人自动回复与人工回复分开统计，复盘时再结合离线时段、渠道和班次看。
+</section>
+
+<footer>
+  <p>相关工具：<a href="whatsapp-link-generator.html">WhatsApp 客服链接生成器</a> · <a href="channel-checklist.html">独立站客服渠道接入检查清单</a></p>
+  <p>延伸了解：<a href="https://www.chatdet.net/" target="_blank" rel="noopener">ChatDet 在线客服系统</a> · <a href="https://www.kdchat.top/" target="_blank" rel="noopener">口袋翻译</a></p>
+  <a class="back" href="../index.html">← 返回工具首页</a>
+</footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  function fmt(total){
+    if(total===null || total===undefined || isNaN(total)) return '—';
+    total=Math.max(0, total);
+    if(total<60){ return (Math.round(total*10)/10).toLocaleString('zh-CN')+' 秒'; }
+    if(total<3600){ var m=Math.floor(total/60), s=Math.round((total-m*60)*10)/10; return m+' 分 '+s+' 秒'; }
+    var h=Math.floor(total/3600), rem=total-h*3600, mm=Math.floor(rem/60), ss=Math.round((rem-mm*60)*10)/10; return h+' 小时 '+mm+' 分 '+ss+' 秒';
+  }
+  function secText(total){ return '约 '+(Math.round(total*10)/10).toLocaleString('zh-CN')+' 秒'; }
+  var start=document.getElementById('startTime'), reply=document.getElementById('replyTime'), sla1=document.getElementById('sla1');
+  var firstResp=document.getElementById('firstResp'), firstRespSub=document.getElementById('firstRespSub'), firstBadge=document.getElementById('firstBadge');
+  function calcFirst(){
+    if(!start.value || !reply.value){ firstResp.textContent='等待输入'; firstRespSub.textContent='填入左右两个时间后自动计算首响。'; firstBadge.className='badge wait'; firstBadge.textContent='未计算'; return; }
+    var a=new Date(start.value), b=new Date(reply.value);
+    if(isNaN(a.getTime()) || isNaN(b.getTime())){ firstResp.textContent='时间格式无法识别'; firstRespSub.textContent='请重新选择两个时间。'; firstBadge.className='badge bad'; firstBadge.textContent='输入有误'; return; }
+    var sec=(b.getTime()-a.getTime())/1000;
+    if(sec<0){ firstResp.textContent='回复早于客户消息'; firstRespSub.textContent='请检查是否把两个时间填反了。'; firstBadge.className='badge bad'; firstBadge.textContent='时间顺序有误'; return; }
+    var target=parseFloat(sla1.value)*60;
+    firstResp.textContent=fmt(sec);
+    firstRespSub.textContent='折合 '+secText(sec)+'；首响目标 '+sla1.value+' 分钟。';
+    if(sec<=target){ firstBadge.className='badge ok'; firstBadge.textContent='达标'; } else { firstBadge.className='badge bad'; firstBadge.textContent='超出目标 '+(Math.round((sec-target)*10)/10)+' 秒'; }
+  }
+  [start,reply,sla1].forEach(function(el){ el.addEventListener('input',calcFirst); el.addEventListener('change',calcFirst); });
+
+  function parseToken(token){
+    var t=token.trim().toLowerCase().replace(/\s+/g,''); if(!t) return null;
+    var m;
+    if((m=t.match(/^(\d+):(\d{1,2})$/))) return (+m[1])*60 + (+m[2]);
+    if((m=t.match(/^(\d+(?:\.\d+)?)(?:小时|时|h|hr)(?:(\d+(?:\.\d+)?)(?:分钟|分|m|min)?)?(?:(\d+(?:\.\d+)?)(?:秒|s)?)?$/))) return (+m[1])*3600 + (+(m[2]||0))*60 + (+(m[3]||0));
+    if((m=t.match(/^(\d+(?:\.\d+)?)(?:分钟|分|m|min)(?:(\d+(?:\.\d+)?)(?:秒|s)?)?$/))) return (+m[1])*60 + (+(m[2]||0));
+    if((m=t.match(/^(\d+(?:\.\d+)?)(?:秒|s)?$/))) return +m[1];
+    return null;
+  }
+  var durations=document.getElementById('durations'), sla2=document.getElementById('sla2');
+  var statHeadline=document.getElementById('statHeadline'), statSub=document.getElementById('statSub');
+  var mCount=document.getElementById('mCount'), mAvg=document.getElementById('mAvg'), mAvgSec=document.getElementById('mAvgSec');
+  var mMedian=document.getElementById('mMedian'), mMedianSec=document.getElementById('mMedianSec'), mMin=document.getElementById('mMin'), mMax=document.getElementById('mMax');
+  var mRate=document.getElementById('mRate'), mPass=document.getElementById('mPass'), invalidNote=document.getElementById('invalidNote');
+  var lastReport='';
+  function stats(){
+    var chunks=durations.value.split(/[\n,，、;；]+/).map(function(x){ return x.trim(); }).filter(Boolean);
+    var vars=[], invalid=0, raw=[];
+    chunks.forEach(function(x){ var v=parseToken(x); if(v===null || !isFinite(v) || v<0) invalid++; else { vars.push(v); raw.push(x); } });
+    if(!vars.length){ statHeadline.textContent='等待输入'; statSub.textContent='至少输入一条有效用时后显示统计结果。'; ['mCount','mAvg','mMedian','mMin','mMax','mRate'].forEach(function(id){ document.getElementById(id).textContent='—'; }); mAvgSec.textContent=''; mMedianSec.textContent=''; mPass.textContent=''; invalidNote.textContent=invalid?('有 '+invalid+' 条无法识别：请使用 45秒、1分20秒、1:20 或秒数。'):''; lastReport=''; return; }
+    var sorted=vars.slice().sort(function(a,b){ return a-b; }), n=sorted.length, sum=sorted.reduce(function(a,b){ return a+b; },0);
+    var avg=sum/n, median=n%2?sorted[(n-1)/2]:(sorted[n/2-1]+sorted[n/2])/2;
+    var target=parseFloat(sla2.value)*60, passed=vars.filter(function(v){ return v<=target; }).length, rate=passed/n*100;
+    statHeadline.textContent='平均响应 '+fmt(avg);
+    statSub.textContent='共 '+n+' 条有效记录，响应达标线为 ≤ '+sla2.value+' 分钟。';
+    mCount.textContent=n+' 条'; mAvg.textContent=fmt(avg); mAvgSec.textContent=secText(avg);
+    mMedian.textContent=fmt(median); mMedianSec.textContent=secText(median);
+    mMin.textContent=fmt(sorted[0]); mMax.textContent=fmt(sorted[n-1]);
+    mRate.textContent=(Math.round(rate*10)/10)+'%'; mPass.textContent=passed+' / '+n+' 条达标';
+    invalidNote.textContent=invalid?('另有 '+invalid+' 条格式无法识别，已忽略。'):'';
+    lastReport=['客服响应时间统计','统计条数：'+n+' 条','平均响应：'+fmt(avg)+'（'+secText(avg)+'）','中位数：'+fmt(median)+'（'+secText(median)+'）','最快一次：'+fmt(sorted[0]),'最慢一次：'+fmt(sorted[n-1]),'达标线：≤ '+sla2.value+' 分钟','达标：'+passed+' / '+n+' 条（'+(Math.round(rate*10)/10)+'%）','明细：'+raw.join('、')].join('\n');
+  }
+  durations.addEventListener('input',stats); sla2.addEventListener('change',stats);
+  var toast=document.getElementById('toast');
+  function showToast(t){ toast.textContent=t; toast.classList.add('show'); setTimeout(function(){ toast.classList.remove('show'); },1600); }
+  function copyText(text){
+    if(navigator.clipboard && window.isSecureContext){ return navigator.clipboard.writeText(text); }
+    return new Promise(function(resolve,reject){
+      try{ var ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); var ok=document.execCommand('copy'); document.body.removeChild(ta); ok?resolve():reject(new Error('copy failed')); }catch(e){ reject(e); }
+    });
+  }
+  document.getElementById('copyBtn').addEventListener('click',function(){ if(!lastReport){ showToast('请先输入有效的回复用时'); return; } copyText(lastReport).then(function(){ showToast('已复制统计结果'); }).catch(function(){ showToast('复制失败，请下载 TXT'); }); });
+  document.getElementById('downloadBtn').addEventListener('click',function(){ if(!lastReport){ showToast('请先输入有效的回复用时'); return; } var blob=new Blob([lastReport+'\n'],{type:'text/plain;charset=utf-8'}); var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='客服响应时间统计.txt'; document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(function(){ URL.revokeObjectURL(a.href); },1000); });
+  document.getElementById('exampleBtn').addEventListener('click',function(){ durations.value='45秒\n1分20秒\n2:30\n90'; stats(); });
+  document.getElementById('clearBtn').addEventListener('click',function(){ durations.value=''; stats(); durations.focus(); });
+  calcFirst(); stats();
+})();
+</script>
+</body>
+</html>
